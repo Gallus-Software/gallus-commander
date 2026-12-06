@@ -44,7 +44,16 @@ Schlüssel-Fingerabdruck: `6397 0BF0 1794 6C45 DAA1 88AD 4877 38E5 8007 AA3C`
 
 Oder einzelne Datei: `sudo apt install ./gallus-commander_<version>_linux_amd64.deb`
 
-Fedora, openSUSE, RHEL: `sudo rpm -i gallus-commander_<version>_linux_amd64.rpm`
+Fedora, RHEL, AlmaLinux, Rocky Linux, openSUSE (x86_64, aarch64, armv7hl) über das rpm-Repository, mit Updates durch `dnf upgrade`:
+
+```sh
+curl -fsSL https://gallus-software.github.io/rpm/setup.sh | sudo sh
+sudo dnf install gallus-commander
+```
+
+Ohne `curl`: `wget -q -O - https://gallus-software.github.io/rpm/setup.sh | sudo sh`. Auf openSUSE heisst der zweite Befehl `sudo zypper install gallus-commander`. Die Metadaten des Repositories sind signiert (`repo_gpgcheck`), derselbe Schlüssel wie bei apt.
+
+Oder einzelne Datei: `sudo rpm -i gallus-commander_<version>_linux_amd64.rpm`
 
 Aus dem Archiv: entpacken und `sudo ./install.sh` (oder `./install.sh ~/.local` nur für Sie).
 
