@@ -1,0 +1,66 @@
+.TH GCOM 1 "2026" "Gallus-Commander" "User Commands"
+.SH NAME
+gcom, gallus-commander \- file manager for the terminal in the style of Norton Commander
+.SH SYNOPSIS
+.B gcom
+.RB [ \-lang " " de | en | fr | it ]
+.br
+.B gallus-commander
+.RB [ \-lang " " de | en | fr | it ]
+.SH DESCRIPTION
+Gallus-Commander is a two-panel file manager. Besides local files it works on
+saved connections (SFTP, FTP, FTPS, SMB, WebDAV), opens archives (zip, tar,
+7z, rar, iso, deb, rpm and others) like directories, finds files, compares
+directories and has a small set of network tools (DNS lookup, ping,
+traceroute).
+.PP
+The program is one static binary and needs no other software. The user
+interface is available in German, English, French and Italian; the language
+follows LANG and can be changed with F12.
+.SH OPTIONS
+.TP
+.BI \-lang " code"
+Interface language for this run (de, en, fr or it); overrides the setting.
+.SH KEYS
+.TP
+.B F1
+Help with all keys.
+.TP
+.B F2
+Saved connections.
+.TP
+.B F3, F4, F5, F6, F7, F8
+View, edit, copy, move, create directory, delete.
+.TP
+.B F9
+Menu bar.
+.TP
+.B F10
+Quit.
+.TP
+.B F12
+Settings.
+.TP
+.B Ctrl+F, Ctrl+K, Ctrl+X, Ctrl+U, Ctrl+D
+Find files, compare directories, command line, user menu, hotlist.
+.SH FILES
+.TP
+.I ~/.config/gallus-commander/settings.toml
+Settings.
+.TP
+.I ~/.config/gallus-commander/connections.toml
+Saved connections (without passwords).
+.TP
+.I ~/.config/gallus-commander/hotlist.toml
+Favourite directories.
+.TP
+.I ~/.config/gallus-commander/menu.toml
+User menu.
+.TP
+.I ~/.config/gallus-commander/filetypes.toml
+Actions for file types.
+.TP
+.I ~/.config/gallus-commander/theme.toml
+Colour overrides.
+.SH AUTHOR
+Reto Waldvogel, EUL.CH GmbH.

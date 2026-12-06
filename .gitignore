@@ -1,0 +1,8 @@
+/dist/
+*.test
+*.exe
+/gcom
+/gallus-commander
+packaging/gcom.1.gz
+CLAUDE.md
+AGENTS.md

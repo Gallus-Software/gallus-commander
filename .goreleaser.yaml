@@ -1,0 +1,101 @@
+# GoReleaser: statisch gelinkte Binärdateien, Archive, .deb und .rpm.
+# Lokal prüfen (Git-Repository mit Tag nötig):
+#   goreleaser release --snapshot --clean
+# Veröffentlichen: Tag setzen (git tag v0.8.5), dann
+#   goreleaser release --clean
+version: 2
+project_name: gallus-commander
+
+before:
+  hooks:
+    - sh -c "gzip -9nkf packaging/gcom.1"
+
+builds:
+  - id: gcom
+    main: ./cmd/gcom
+    binary: gcom
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm64
+      - arm
+    goarm:
+      - "7"
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - id: tarball
+    formats: [tar.gz]
+    name_template: >-
+      gallus-commander_{{ .Version }}_{{ .Os }}_
+      {{- if eq .Arch "arm" }}armv7{{ else }}{{ .Arch }}{{ end }}
+    files:
+      - src: README.md
+      - src: LICENSE
+      - src: packaging/install.sh
+        dst: install.sh
+      - src: docs/*
+        dst: docs
+      - src: packaging/gcom.1.gz
+        dst: gcom.1.gz
+
+nfpms:
+  - id: packages
+    package_name: gallus-commander
+    ids: [gcom]
+    vendor: EUL.CH GmbH
+    maintainer: Reto Waldvogel <gallus@eul.ch>
+    description: |-
+      Dateimanager für das Terminal im Stil des Norton Commander.
+      Zwei Panels, gespeicherte Verbindungen (SFTP, FTP, FTPS, SMB, WebDAV),
+      Archive wie Verzeichnisse, Suche, Vergleich, Benutzermenü.
+      Eine einzelne statische Programmdatei ohne Abhängigkeiten.
+    license: MIT
+    section: utils
+    priority: optional
+    formats:
+      - deb
+      - rpm
+    contents:
+      - src: /usr/bin/gcom
+        dst: /usr/bin/gallus-commander
+        type: symlink
+      - src: packaging/gcom.1.gz
+        dst: /usr/share/man/man1/gcom.1.gz
+        file_info:
+          mode: 0644
+      - src: /usr/share/man/man1/gcom.1.gz
+        dst: /usr/share/man/man1/gallus-commander.1.gz
+        type: symlink
+      - src: docs/root-zugriff.de.md
+        dst: /usr/share/doc/gallus-commander/root-zugriff.de.md
+        file_info:
+          mode: 0644
+      - src: docs/root-access.en.md
+        dst: /usr/share/doc/gallus-commander/root-access.en.md
+        file_info:
+          mode: 0644
+      - src: README.md
+        dst: /usr/share/doc/gallus-commander/README.md
+        file_info:
+          mode: 0644
+      - src: LICENSE
+        dst: /usr/share/doc/gallus-commander/copyright
+        file_info:
+          mode: 0644
+    bindir: /usr/bin
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  disable: true
+
+release:
+  draft: true
