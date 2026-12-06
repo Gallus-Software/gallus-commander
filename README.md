@@ -28,6 +28,8 @@ curl -fsSL https://gallus-software.github.io/apt/setup.sh | sudo sh
 sudo apt install gallus-commander
 ```
 
+Ohne `curl`, nur mit `wget`: `wget -q -O - https://gallus-software.github.io/apt/setup.sh | sudo sh`
+
 Das Skript `setup.sh` legt nur Schlüssel und Paketquelle an; es installiert nichts. Wer es lieber von Hand macht:
 
 ```sh
