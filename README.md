@@ -1,7 +1,13 @@
 # Gallus-Commander
 
 Dateimanager für das Terminal im Stil des Norton Commander, für Linux, in Go
-geschrieben. Befehl: `gcom` (oder ausgeschrieben `gallus-commander`).
+geschrieben, und eine Alternative zum Midnight Commander. Befehl: `gcom` (oder
+ausgeschrieben `gallus-commander`).
+
+*English: a dual-panel terminal file manager for Linux and an alternative to
+Midnight Commander, with saved connections (SFTP, FTP, FTPS, SMB, WebDAV),
+archives as directories, file search, directory compare and network tools.
+Single static binary. Install with apt (see below) or from the releases page.*
 
 - Zwei Panels, klassische Funktionstasten, Menü, Maus optional
 - Gespeicherte Verbindungen: SFTP, FTP, FTPS, SMB, WebDAV; Passwörter im Schlüsselbund oder in einer verschlüsselten Datei
@@ -15,7 +21,19 @@ geschrieben. Befehl: `gcom` (oder ausgeschrieben `gallus-commander`).
 
 Fertige Pakete und Archive: https://github.com/Gallus-Software/gallus-commander/releases
 
-Debian, Ubuntu: `sudo apt install ./gallus-commander_<version>_linux_amd64.deb`
+Debian, Ubuntu, Raspberry Pi OS (amd64, arm64, armhf) über das apt-Repository, mit Updates durch `apt upgrade`:
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://gallus-software.github.io/apt/gallus-software.asc -o /etc/apt/keyrings/gallus-software.asc
+echo "deb [signed-by=/etc/apt/keyrings/gallus-software.asc] https://gallus-software.github.io/apt stable main" | sudo tee /etc/apt/sources.list.d/gallus-software.list
+sudo apt update
+sudo apt install gallus-commander
+```
+
+Schlüssel-Fingerabdruck: `6397 0BF0 1794 6C45 DAA1 88AD 4877 38E5 8007 AA3C`
+
+Oder einzelne Datei: `sudo apt install ./gallus-commander_<version>_linux_amd64.deb`
 
 Fedora, openSUSE, RHEL: `sudo rpm -i gallus-commander_<version>_linux_amd64.rpm`
 
