@@ -24,6 +24,13 @@ Fertige Pakete und Archive: https://github.com/Gallus-Software/gallus-commander/
 Debian, Ubuntu, Raspberry Pi OS (amd64, arm64, armhf) über das apt-Repository, mit Updates durch `apt upgrade`:
 
 ```sh
+curl -fsSL https://gallus-software.github.io/apt/setup.sh | sudo sh
+sudo apt install gallus-commander
+```
+
+Das Skript `setup.sh` legt nur Schlüssel und Paketquelle an; es installiert nichts. Wer es lieber von Hand macht:
+
+```sh
 sudo install -d -m 0755 /etc/apt/keyrings
 sudo curl -fsSL https://gallus-software.github.io/apt/gallus-software.asc -o /etc/apt/keyrings/gallus-software.asc
 echo "deb [signed-by=/etc/apt/keyrings/gallus-software.asc] https://gallus-software.github.io/apt stable main" | sudo tee /etc/apt/sources.list.d/gallus-software.list
