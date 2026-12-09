@@ -1,12 +1,14 @@
 package ui
 
 import (
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/gdamore/tcell/v2"
 
 	"guisan/internal/config"
+	"guisan/internal/i18n"
 )
 
 func TestMenuBarIsShownOnTheTopRow(t *testing.T) {
@@ -86,7 +88,7 @@ func TestAboutMenuIsRightAlignedAndShowsCredits(t *testing.T) {
 		t.Fatalf("modals = %v, want the about dialog", ta.modalNames())
 	}
 	time.Sleep(50 * time.Millisecond)
-	for _, s := range []string{"Gallus-Commander", "EUL.CH GmbH", "Reto Waldvogel"} {
+	for _, s := range []string{"Gallus-Commander", "EUL.CH GmbH", "Reto Waldvogel", CommunityURL} {
 		if _, _, ok := findAbove(ta, s); !ok {
 			t.Errorf("%q missing in the about dialog:\n%s", s, dumpScreen(ta.screen))
 		}
@@ -179,6 +181,36 @@ func TestDropDownColoursDoNotDependOnTheTerminalBackground(t *testing.T) {
 		fg, bg, _ := styleAt(text).Decompose()
 		if fg != want[0] || bg != want[1] {
 			t.Errorf("%s: foreground %v, background %v; want %v on %v", text, fg, bg, want[0], want[1])
+		}
+	}
+}
+
+func TestCommunityDialogShowsAddress(t *testing.T) {
+	ta := startTestApp(t, config.Default())
+	time.Sleep(100 * time.Millisecond)
+	ta.a.app.QueueUpdateDraw(ta.a.showCommunity)
+	time.Sleep(100 * time.Millisecond)
+	ta.sync()
+	if !ta.hasModal("about") {
+		t.Fatalf("modals = %v, want the community dialog", ta.modalNames())
+	}
+	for _, s := range []string{"Discord", CommunityURL} {
+		if _, _, ok := findAbove(ta, s); !ok {
+			t.Errorf("%q missing in the community dialog:\n%s", s, dumpScreen(ta.screen))
+		}
+	}
+}
+
+func TestCommunityAddressIsInEveryLanguageAndTheHelp(t *testing.T) {
+	for _, lang := range []string{"de", "en", "fr", "it"} {
+		tr, err := i18n.New(lang)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, key := range []string{"community.text", "about.community", "help.community"} {
+			if got := tr.T(key, CommunityURL); !strings.Contains(got, CommunityURL) {
+				t.Errorf("%s %s = %q, want the address in it", lang, key, got)
+			}
 		}
 	}
 }

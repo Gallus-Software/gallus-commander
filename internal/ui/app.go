@@ -548,7 +548,7 @@ func (a *App) prompt(name, title, label, initial string, ok func(string)) {
 func (a *App) showHelp() {
 	view := tview.NewTextView()
 	view.SetBorder(true).SetTitle(" " + a.tr.T("help.title") + " ")
-	view.SetText(strings.ReplaceAll(a.tr.T("help.text"), "\t", "   "))
+	view.SetText(strings.ReplaceAll(a.tr.T("help.text"), "\t", "   ") + "\n\n" + a.tr.T("help.community", CommunityURL))
 	view.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		if ev.Key() == tcell.KeyEnter || ev.Key() == tcell.KeyEscape || ev.Key() == tcell.KeyF1 {
 			a.closeModal("help")
@@ -556,7 +556,7 @@ func (a *App) showHelp() {
 		}
 		return ev
 	})
-	a.showModal("help", centered(view, 76, 32), view)
+	a.showModal("help", centered(view, 76, 35), view)
 }
 
 func (a *App) confirmQuit() {

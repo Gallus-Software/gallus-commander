@@ -59,6 +59,14 @@ Aus dem Archiv: entpacken und `sudo ./install.sh` (oder `./install.sh ~/.local` 
 
 Die Pakete legen `gcom` und `gallus-commander` unter `/usr/bin` an.
 
+## Community
+
+Für alle Gallus-Programme gibt es einen gemeinsamen Discord-Server «Gallus-Freeware»: https://discord.gg/YW39xNceQy
+
+Dort können Sie Fragen stellen, Fehler melden und Ideen einbringen. Gallus-Commander hat ein eigenes Forum mit den Stichwörtern Frage, Fehler, Idee und Erledigt. Im Programm steht die Adresse im Menü Hilfe («Community (Discord)») und im Dialog «Über». Das Programm öffnet sie nie von selbst und greift nicht auf Discord zu.
+
+*English: all Gallus programs share one Discord server, "Gallus-Freeware" (https://discord.gg/YW39xNceQy). Ask questions, report bugs and share ideas there; Gallus-Commander has its own forum.*
+
 ## Bedienung
 
 F1 zeigt die Hilfe mit allen Tasten, F9 das Menü, F10 beendet.

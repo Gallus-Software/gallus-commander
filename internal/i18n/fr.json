@@ -331,5 +331,10 @@
   "nettool.trace.unavailable": "La route ne peut être suivie qu'avec les droits root ou avec le programme traceroute ou tracepath installé.",
   "menu.item.lookup": "Requête DNS (nslookup)",
   "menu.item.ping": "Ping",
-  "menu.item.trace": "Traceroute"
+  "menu.item.trace": "Traceroute",
+  "community.title": "Communauté et assistance",
+  "community.text": "Tous les programmes Gallus partagent un serveur Discord, « Gallus-Freeware ». Vous pouvez y poser des questions, signaler des erreurs et proposer des idées. Gallus-Commander y a son propre forum.\n\nOuvrez cette adresse dans votre navigateur :\n%s",
+  "menu.item.community": "Communauté (Discord)",
+  "about.community": "Communauté et assistance : Discord\n%s",
+  "help.community": "Communauté et assistance (Discord) : %s"
 }

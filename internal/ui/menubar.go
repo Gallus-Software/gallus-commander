@@ -75,6 +75,7 @@ func (a *App) menus() []menuDef {
 		}},
 		{t("menu.help"), []menuItem{
 			{t("menu.item.help"), "F1", fkey(1)},
+			{t("menu.item.community"), "", a.showCommunity},
 		}},
 	}
 	if len(a.addrs) > 0 {
@@ -347,7 +348,8 @@ func (a *App) barWidth() int {
 
 // showAbout shows the program name, version and credits.
 func (a *App) showAbout() {
-	a.showMessage("about", a.tr.T("about.title"), a.tr.T("about.text", a.version))
+	t := a.tr.T
+	a.showWideMessage("about", t("about.title"), t("about.text", a.version)+"\n\n"+t("about.community", CommunityURL))
 }
 
 // menuHotkey is the letter that opens a menu together with Alt: the initial
