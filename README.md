@@ -61,11 +61,11 @@ Die Pakete legen `gcom` und `gallus-commander` unter `/usr/bin` an.
 
 ## Community
 
-Für alle Gallus-Programme gibt es einen gemeinsamen Discord-Server «Gallus-Freeware»: https://discord.gg/YW39xNceQy
+Für alle Gallus-Programme gibt es einen gemeinsamen Discord-Server «Gallus-Freeware»: https://discord.gg/HbPzfcP6Xh
 
 Dort können Sie Fragen stellen, Fehler melden und Ideen einbringen. Gallus-Commander hat ein eigenes Forum mit den Stichwörtern Frage, Fehler, Idee und Erledigt. Im Programm steht die Adresse im Menü Hilfe («Community (Discord)») und im Dialog «Über». Das Programm öffnet sie nie von selbst und greift nicht auf Discord zu.
 
-*English: all Gallus programs share one Discord server, "Gallus-Freeware" (https://discord.gg/YW39xNceQy). Ask questions, report bugs and share ideas there; Gallus-Commander has its own forum.*
+*English: all Gallus programs share one Discord server, "Gallus-Freeware" (https://discord.gg/HbPzfcP6Xh). Ask questions, report bugs and share ideas there; Gallus-Commander has its own forum.*
 
 ## Bedienung
 

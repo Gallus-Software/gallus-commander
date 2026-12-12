@@ -6,7 +6,7 @@ import "github.com/rivo/tview"
 // (forum "gallus-commander"). The program never opens it by itself and never
 // contacts it; the address is only shown, so that the user can open it in a
 // browser. This is the only place that holds the address.
-const CommunityURL = "https://discord.gg/YW39xNceQy"
+const CommunityURL = "https://discord.gg/HbPzfcP6Xh"
 
 // showCommunity tells where to ask questions, report errors and share ideas.
 func (a *App) showCommunity() {
