@@ -16,6 +16,16 @@ key=${3:?key id}
 repo=Gallus-Software/gallus-commander
 suite=stable
 
+# The passphrase of the signing key is read from the terminal unless GPG_PASSPHRASE is set.
+if [ -z "${GPG_PASSPHRASE:-}" ]; then
+  printf 'Passphrase of the signing key: ' >&2
+  stty -echo 2>/dev/null || true
+  read -r GPG_PASSPHRASE
+  stty echo 2>/dev/null || true
+  echo >&2
+fi
+export GPG_PASSPHRASE
+
 mkdir -p "$out/pool/main"
 # release file name uses the GoReleaser architecture, the pool the Debian one
 for pair in amd64:amd64 arm64:arm64 armv7:armhf; do
@@ -47,10 +57,14 @@ EOF
 apt-ftparchive -c apt-ftparchive.conf release "dists/$suite" > "dists/$suite/Release"
 rm -f apt-ftparchive.conf
 
-gpg --batch --yes --pinentry-mode loopback ${GPG_PASSPHRASE:+--passphrase "$GPG_PASSPHRASE"} \
-  --default-key "$key" --clearsign -o "dists/$suite/InRelease" "dists/$suite/Release"
-gpg --batch --yes --pinentry-mode loopback ${GPG_PASSPHRASE:+--passphrase "$GPG_PASSPHRASE"} \
-  --default-key "$key" --detach-sign --armor -o "dists/$suite/Release.gpg" "dists/$suite/Release"
+gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+  --default-key "$key" --clearsign -o "dists/$suite/InRelease" "dists/$suite/Release" 3<<EOF
+$GPG_PASSPHRASE
+EOF
+gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+  --default-key "$key" --detach-sign --armor -o "dists/$suite/Release.gpg" "dists/$suite/Release" 3<<EOF
+$GPG_PASSPHRASE
+EOF
 gpg --export "$key" > gallus-software.gpg
 gpg --export --armor "$key" > gallus-software.asc
 echo "repository built in $out"
